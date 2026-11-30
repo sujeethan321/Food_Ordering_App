@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app import models
+from app.config import settings
 from app.routers import auth, category, food, order, dashboard, user
 
 
@@ -9,8 +10,7 @@ app = FastAPI(title="Food Ordering API")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173",
-                   "https://food-ordering-app-liart-pi.vercel.app",],
+    allow_origins=["http://localhost:5173", settings.frontend_origin],
                
     
     

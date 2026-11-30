@@ -8,5 +8,7 @@ class Settings(BaseSettings):
 
     class Config:
         env_file = ".env"
+        
+    frontend_origin: str = "http://localhost:5173"
 
 settings = Settings()
