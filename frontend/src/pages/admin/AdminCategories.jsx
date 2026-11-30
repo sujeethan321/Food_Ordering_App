@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import axiosClient from "../../api/axiosClient";
+import { getCategories } from "../../api/categories";
 import AdminLayout from "../../components/AdminLayout";
 
 const emptyForm = { name: "", description: "" };
@@ -13,7 +14,7 @@ function AdminCategories() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
 
-  const loadCategories = () => axiosClient.get("/categories/").then((res) => setCategories(res.data)).catch(() => setError("Could not load categories. Please try again.")).finally(() => setLoading(false));
+  const loadCategories = () => getCategories().then((res) => setCategories(res.data)).catch(() => { setCategories([]); setError("Could not load categories. Please try again."); }).finally(() => setLoading(false));
   useEffect(() => { loadCategories(); }, []);
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });

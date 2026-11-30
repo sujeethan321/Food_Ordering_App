@@ -16,7 +16,7 @@ function AdminFoods() {
   const [loading, setLoading] = useState(true);
 
   const loadFoods = () => axiosClient.get("/foods/?limit=100").then((res) => setFoods(res.data.items)).catch(() => setError("Could not load foods. Please try again.")).finally(() => setLoading(false));
-  useEffect(() => { loadFoods(); getCategories().then((res) => setCategories(res.data)).catch(() => setError("Category options could not load.")); }, []);
+  useEffect(() => { loadFoods(); getCategories().then((res) => setCategories(res.data)).catch(() => { setCategories([]); setError("Category options could not load."); }); }, []);
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
